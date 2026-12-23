@@ -1,5 +1,7 @@
 # Erdős Problem #97: Disproof of the Equidistant Multiplicity Conjecture for Convex Polygons (`Lean v4.36.0`)
 
+**Authors:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID: `0009-0007-0497-5998`)
+
 Unconditional **Lean `v4.36.0`** formalization over stock `Mathlib` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) of the September 2026 negative resolution of Erdős Problem #97 by Liam Kruer, Jensen Kohlmeyer, and Liam Price (*"Unit distances in convex polygons"*), aligned character-for-character with [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/tree/e59248cf36535a88c7294aab38b7e07d6efa4d07) commit `e59248cf36535a88c7294aab38b7e07d6efa4d07`.
 
 ## Verified Public Theorems (`comparator.json`)

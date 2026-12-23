@@ -1,6 +1,6 @@
 # Public Exposition & Specification Audit — Erdős Problem #97: Equidistant Vertices in Convex Polygons
 
-**Author:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`)  
+**Authors:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID: `0009-0007-0497-5998`)  
 **Toolchain:** `leanprover/lean4:v4.36.0` · Stock `Mathlib` `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`  
 **Upstream Reference:** `google-deepmind/formal-conjectures` commit `e59248cf36535a88c7294aab38b7e07d6efa4d07`
 
