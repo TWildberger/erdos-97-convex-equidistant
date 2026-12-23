@@ -1,0 +1,142 @@
+version: v0.4
+project:
+  name: "Erdos Problem #97: Disproof of the Equidistant Multiplicity Conjecture for Convex Polygons"
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of the September 2026 negative resolution
+    of Erdos Problem #97 by Liam Kruer, Jensen Kohlmeyer, and Liam Price ("Unit distances in convex
+    polygons"), aligned character for character with google-deepmind/formal-conjectures
+    (commit e59248cf36535a88c7294aab38b7e07d6efa4d07). Exposes and proves both upstream target
+    theorems in Erdos97: (1) Erdos97.erdos_97, with exact Lean conclusion
+    `¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A`, and
+    (2) Erdos97.erdos_97.variants.k_equidistant, with exact Lean conclusion
+    `¬ ∃ k : ℕ, ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty k A`.
+    Internally (in private supporting module Erdos97Proofs, kept separate from the public Challenge
+    and Solution specification surface), the proof establishes the stronger unit-distance existence
+    theorem `Erdos97Proofs.exists_convex_unit_distance` asserting that for every `k : ℕ` there exists
+    a nonempty finite point set `A : Finset (EuclideanSpace ℝ (Fin 2))` in strictly convex position
+    (`ConvexIndep`) such that every point `p ∈ A` has at least `k` points of `A` at exact Euclidean
+    distance `1` (`(A.filter fun q ↦ dist p q = 1).card ≥ k`), which immediately implies
+    `HasNEquidistantProperty k A` at uniform radius `r = 1 > 0` with 0 placeholders, 0 custom axioms,
+    and 0 native_decide.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - '52C10'
+  - '52B11'
+  - '05C62'
+  - '68V20'
+sources:
+- title: 'Unit distances in convex polygons'
+  authors:
+  - Liam Kruer
+  - Jensen Kohlmeyer
+  - Liam Price
+  type: paper
+  relationship: formalizes
+  id: https://github.com/lkruer/erdos-96-97-proof
+  location: 'September 2026 preprint, Section 2 (Lemma 2.1), Section 3 (Lemmas 3.1-3.4), and Theorem 1.1'
+  note: >-
+    Disproves Erdos Problems #96 and #97 by embedding the d-regular middle-levels bipartite graph
+    onto two strictly convex arcs near (0, -1/2) and (0, 1/2) with base-5/base-25 coordinates,
+    independent small radial perturbations, commuting unit rotations realizing incidences as exact
+    unit distances, and iterative k-core vertex deletion.
+- title: 'Erdos Problem #97'
+  authors:
+  - Thomas Bloom
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/97
+  location: 'Erdos Problems catalog entry #97'
+  note: >-
+    Catalogs Erdos's 4-equidistant and k-equidistant convex polygon problems alongside Danzer's k=3
+    variable-radius example, Fishburn-Reeds's 20-vertex k=3 unit-distance polygon, and the 2026
+    Kruer-Kohlmeyer-Price negative resolution.
+- title: 'On sets of distances of n points'
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: extends
+  id: https://doi.org/10.1080/00029890.1946.11991674
+  location: 'The American Mathematical Monthly 53 (1946), pp. 248-250'
+  note: >-
+    Introduces the original equidistant multiplicity problem for vertices of convex polygons in the
+    Euclidean plane.
+- title: 'Some combinatorial and metric problems in geometry'
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/97
+  location: 'Intuitive Geometry (Siófok, 1985), Colloq. Math. Soc. János Bolyai 48 (1987), pp. 167-177'
+  note: >-
+    Poses whether every convex polygon has a vertex with no 4 other vertices equidistant from it
+    (following Danzer's 9-vertex counterexample for k = 3) and whether some universal multiplicity
+    bound k holds for all convex polygons.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e59248cf36535a88c7294aab38b7e07d6efa4d07
+  relationship: aligns_with
+  note: >-
+    Aligns character for character with FormalConjectures/ErdosProblems/97.lean and
+    FormalConjecturesForMathlib/Geometry/2d.lean at google-deepmind/formal-conjectures commit
+    e59248cf36535a88c7294aab38b7e07d6efa4d07.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of Erdos97.erdos_97 and
+    Erdos97.erdos_97.variants.k_equidistant over stock Mathlib v4.36.0 (0 placeholders, 0 custom
+    axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier,
+      arbitrary-precision M5 Max numerical witness audit, and external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e59248cf36535a88c7294aab38b7e07d6efa4d07,
+    zero constant-AST mismatch between Challenge and Solution, clean separation of the internal
+    unit-distance supporting theorem from the public equidistant target theorems, zero native_decide
+    usage, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos97
+  statements:
+  - source: "Erdos (1987) / erdosproblems.com/97 (4-equidistant question, disproved by Kruer-Kohlmeyer-Price 2026): ¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A"
+    lean: Erdos97.erdos_97
+    module: Solution
+    status: proved
+    note: >-
+      Exact Lean theorem conclusion: `¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A`.
+      Discharged at k = 4 from internal theorem Erdos97Proofs.exists_convex_unit_distance 4 using
+      uniform radius r = 1 > 0.
+  - source: "Erdos (1987) / erdosproblems.com/97 (arbitrary-k equidistant conjecture, disproved by Kruer-Kohlmeyer-Price 2026): ¬ ∃ k : ℕ, ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty k A"
+    lean: Erdos97.erdos_97.variants.k_equidistant
+    module: Solution
+    status: proved
+    note: >-
+      Exact Lean theorem conclusion: `¬ ∃ k : ℕ, ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty k A`.
+      Discharged for arbitrary k : ℕ from internal theorem Erdos97Proofs.exists_convex_unit_distance k
+      (which constructs a strictly convex finite subset of ℝ² of minimum unit-distance degree >= k via
+      the d = 4k middle-levels seed, closed-form unit rotations, 6-point algebraic non-separability,
+      and finite-descent k-core extraction) by specializing HasNEquidistantPointsAt to r = 1 > 0.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős, Thomas Bloom, Liam Kruer, Jensen Kohlmeyer, and Liam Price.
