@@ -104,9 +104,11 @@ automation:
     - Gemini Carbon
     framework: Google Antigravity
     tool_setup: >-
-      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
-      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier,
-      arbitrary-precision M5 Max numerical witness audit, and external leanchecker --fresh Solution replay.
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) drafted and
+      iteratively debugged the Lean 4.36.0 proof development in Erdos97Proofs.lean and Solution.lean,
+      ran the arbitrary-precision M5 Max numerical witness audit, and executed compile-time
+      Audit.lean axiom checks, Challenge/Solution constant AST parity verification, and external
+      leanchecker --fresh Solution replay.
 fidelity:
   divergences: []
 review:

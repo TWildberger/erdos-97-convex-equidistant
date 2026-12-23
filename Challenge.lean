@@ -69,8 +69,14 @@ def HasNEquidistantProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
 /--
 Does every convex polygon have a vertex with no other 4 vertices equidistant from it?
 
-The answer is no. For all large $n$ there is a convex polygon with $n$ vertices such that every
-vertex has $\gg \log\log n$ vertices at distance $1$. See the reference above.
+The answer is no: this theorem proves the existence of a nonempty finite convex-independent planar
+point set `A` satisfying `HasNEquidistantProperty 4 A`, i.e., every vertex of `A` has at least four
+equidistant neighbors in `A`. (As background context not formalized here, Kruer, Kohlmeyer, and
+Price (2026) prove more quantitatively that for all sufficiently large `n` there exists an
+`n`-vertex convex polygon in which every vertex has `≫ log log n` vertices at distance `1`; our
+supporting theorem `Erdos97Proofs.exists_convex_unit_distance` constructs a finite convex polygon
+of minimum unit-distance degree at least `k` for each target `k`, without prescribing its exact
+cardinality `n`.)
 -/
 theorem erdos_97 :
     ¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A := by
